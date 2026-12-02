@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nicht verlinkt und für Suchmaschinen gesperrt. Das Repo ist öffentlich: der Ordner ist dort sichtbar, das ist so gewollt. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>CloudAPI – einfach selbst bestellen</title>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("../../schriften/bricolage-grotesque.woff2") format("woff2"); font-display: swap; }
+  :root { color-scheme: dark; --bg: #0b1426; --text: #e8eefb; --muted: #9fb0cc; --akzent: #3d8bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem;
+         background: radial-gradient(circle at 20% 10%, #16305c, var(--bg) 60%); color: var(--text);
+         font: 1.05rem/1.5 "Bricolage", system-ui, sans-serif; }
+  main { width: min(1100px, 100%); }
+  h1 { margin: 0 0 .25rem; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  p { margin: 0 0 1.25rem; color: var(--muted); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px;
+          border: 3px solid #111; box-shadow: 8px 8px 0 #000, 0 20px 60px rgb(0 0 0 / .5); background: #000; }
+  details { margin-top: 1.25rem; color: var(--muted); }
+  summary { cursor: pointer; color: var(--text); }
+  a { color: var(--akzent); }
+  small { display: block; margin-top: 1.5rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>CloudAPI – einfach selbst bestellen</h1>
+  <p>Ein Comic in 60 Sekunden: VPC, VLAN, Kubernetes, VM und DNS – ohne Ticket, ohne Warten.</p>
+
+  <video controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720"
+         aria-label="Comic-Werbefilm zur CloudAPI, 60 Sekunden, mit Sprecherin" aria-describedby="text">
+    <source src="cloudapi-comic.mp4" type="video/mp4">
+    <track kind="subtitles" src="untertitel.vtt" srclang="de" label="Deutsch" default>
+    <a href="cloudapi-comic.mp4">Film herunterladen (MP4, 12 MB)</a>
+  </video>
+
+  <details id="text">
+    <summary>Was im Film gesagt wird</summary>
+    <p>Kennst du das? Ticket schreiben. Warten. Weiter warten. Ab jetzt bestellst du einfach selbst.
+       Erst dein eigenes Netz: die VPC. Ein Klick, fertig. Dazu ein VLAN, sauber getrennt für dein Team.
+       Kubernetes? Dein Cluster steht in Minuten. Eine VM? Aussuchen, bestellen, loslegen.
+       Und mit DNS findet dich jeder unter deinem Namen. Alles selbst bestellt. Ohne Ticket. Ohne Warten.
+       CloudAPI. Einfach selbst bestellen.</p>
+  </details>
+
+  <small>Ein Film für Team CAT. Bilder: Canva (KI-generiert), Stimme: Microsoft Neural TTS.</small>
+</main>
+</body>
+</html>
