@@ -65,9 +65,14 @@ const zeilen = [...html.matchAll(/<a class="eintrag" href="#p-([\w-]+)" aria-con
 const steckbriefe = [...html.matchAll(/<article class="steckbrief" id="p-([\w-]+)"/g)].map((m) => m[1]);
 if (zeilen.length !== 11) fehler.push(`Erwartet 11 Zeilen im Projektindex, gefunden ${zeilen.length}`);
 if (zeilen.join() !== steckbriefe.join()) fehler.push(`Zeilen und Steckbriefe passen nicht zusammen: ${zeilen} / ${steckbriefe}`);
-if (!/@media print\s*\{[^@]*\.steckbrief\[hidden\]\s*\{\s*display:\s*block/.test(html)) fehler.push("Druck zeigt ausgeblendete Steckbriefe nicht");
+if (!/@media print\s*\{[^@]*\.steckbrief\[hidden\]\s*\{\s*display:\s*block;\s*content-visibility:\s*visible/.test(html)) fehler.push("Druck zeigt ausgeblendete Steckbriefe nicht");
 const offen = (html.match(/<div class="v-marken">[^\n]*<span>Open Source<\/span>/g) ?? []).length;
 if (!html.includes(`${zeilen.length} Projekte · ${live} live · ${offen} Open Source`)) fehler.push(`Summenzeile passt nicht zu ${zeilen.length} Zeilen, ${live} live, ${offen} Open Source`);
+// Tastatur: Fokus springt nach der Wahl in den Steckbrief, dafür braucht er tabindex="-1".
+const fokusbar = [...html.matchAll(/<article class="steckbrief" id="p-[\w-]+" tabindex="-1"/g)].length;
+if (fokusbar !== steckbriefe.length) fehler.push(`Steckbriefe ohne tabindex="-1": ${steckbriefe.length - fokusbar}`);
+// Suche im Browser (Strg/Cmd+F) findet auch ausgeblendete Steckbriefe und wählt den Treffer.
+if (!html.includes('"until-found"') || !html.includes('"beforematch"')) fehler.push('Ausgeblendete Steckbriefe nicht durchsuchbar (hidden="until-found" + beforematch)');
 // Frühere Idee: Daten als JSON im Skript. Bleibt im HTML, damit sie ohne JavaScript da sind.
 if (html.includes('id="projektdaten"')) fehler.push("Projektdaten gehören ins HTML, nicht in ein JSON-Skript");
 // Landmarken: Projekte gehören in <main>, die Fußzeile steht danach (contentinfo).
