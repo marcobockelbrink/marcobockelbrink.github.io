@@ -247,73 +247,56 @@
   .lauf .schritte span { white-space: nowrap; }
   .lauf .schritte .wo { color: var(--leise); flex-basis: 100%; white-space: normal; }
 
-  /* ---------- Projekte als Bento-Raster ---------- */
-  .bento {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(250px, auto); grid-auto-flow: dense; gap: 14px; perspective: 1200px;
+  /* ---------- Projekte als ls-Ausgabe mit Vorschaufenster ---------- */
+  .index { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+  .liste, .vorschau { border-radius: 17px; border: 1px solid var(--linie); background: rgba(10, 10, 13, .92); overflow: hidden; }
+  .liste .befehl { margin: 0; padding: 20px 22px 6px; font-family: var(--mono); font-size: 14px; color: var(--leise); }
+  .liste .befehl .p { color: var(--akzent); }
+  .liste ul { list-style: none; margin: 0; padding: 6px 10px 4px; }
+  .liste .kommentar { font-family: var(--mono); font-size: 13px; color: var(--violett); padding: 14px 12px 4px; }
+  .eintrag {
+    display: grid; grid-template-columns: 6.6em minmax(0, 1fr) auto; grid-template-areas: "st name pf" "st art pf";
+    gap: 0 14px; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    font-family: var(--mono); font-size: 14px; color: var(--lesbar); transition: background .15s;
   }
-  .k {
-    position: relative; isolation: isolate; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
-    padding: 56px 18px 18px; border-radius: 16px; border: 1px solid var(--linie); background: var(--flaeche);
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .25s ease-out, border-color .2s, opacity .7s, filter .7s, translate .7s;
-    transition-delay: 0s, 0s, var(--verz, 0s), var(--verz, 0s), var(--verz, 0s);
-  }
-  .k.gross { grid-column: span 2; grid-row: span 2; border-color: transparent; }
-  .k.breit { grid-column: span 2; }
-  /* Lichtkegel folgt der Maus (Position per JavaScript) */
-  .k::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(126, 226, 184, .16), transparent 60%);
-  }
-  .k:hover::before { opacity: 1; }
-  a.k:hover, .k:focus-within { border-color: rgba(126, 226, 184, .4); }
-  a.k:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
-  /* Lichtpunkt läuft um die große Kachel */
-  .k.gross::after {
-    content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1.5px; pointer-events: none;
-    background: conic-gradient(from var(--winkel, 0deg), transparent 0 75%, var(--akzent) 85%, var(--violett) 92%, transparent 98%), var(--linie);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    animation: kreisen 5s linear infinite;
-  }
-  .k .hg {
-    position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%;
-    object-fit: cover; object-position: top center; opacity: .5; transition: transform .6s, opacity .3s;
-  }
-  a.k:hover .hg { transform: scale(1.05); opacity: .7; }
-  .k .schleier {
-    position: absolute; inset: 0; z-index: -2;
-    background: linear-gradient(rgba(6, 6, 8, .1) 0%, rgba(6, 6, 8, .5) 25%, rgba(6, 6, 8, .92) 52%, rgba(6, 6, 8, .98) 100%);
-  }
-  .badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .k.code .badges { position: static; margin-bottom: 10px; }
-  .b {
-    font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 6px;
-    background: rgba(6, 6, 8, .8); border: 1px solid var(--linie); color: var(--lesbar);
-  }
-  .b.live { color: var(--akzent); border-color: rgba(126, 226, 184, .4); }
-  .b.live i {
-    display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%;
-    background: var(--akzent); vertical-align: 1px; animation: puls 2s infinite;
-  }
+  .eintrag:hover { background: rgba(255, 255, 255, .04); }
+  .eintrag:focus-visible { outline-offset: -3px; }
+  .eintrag[aria-current="true"] { background: linear-gradient(90deg, rgba(126, 226, 184, .14), rgba(167, 139, 250, .06) 70%, transparent); }
+  .status { grid-area: st; font-size: 12px; color: var(--leise); display: inline-flex; align-items: center; gap: 7px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; flex: none; }
+  .status.s-live { color: var(--akzent); }
+  .status.s-live i { background: var(--akzent); animation: puls 2s infinite; }
   @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(126, 226, 184, .7); } 100% { box-shadow: 0 0 0 7px rgba(126, 226, 184, 0); } }
-  .k h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
-  .k.gross h3 { font-size: 32px; }
-  .k p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--lesbar); }
-  .k .adresse, .kartenlinks a {
-    display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
-    font-family: var(--mono); font-size: 13px; color: var(--akzent);
-  }
-  .kartenlinks { display: flex; flex-wrap: wrap; gap: 2px 18px; }
-  .kartenlinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .k .hinweis { font-family: var(--mono); font-size: 12px; color: var(--leise); }
-  .k.code { justify-content: space-between; }
-  .k.code pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--leise); white-space: pre-wrap; }
-  .k.code pre b { color: var(--akzent); font-weight: 400; }
+  .status.s-beta, .status.s-arbeit, .status.s-demo { color: var(--violett); }
+  .status.s-offen { color: var(--rosa); }
+  .eintrag .name { grid-area: name; font-family: var(--sans); font-size: 19px; font-weight: 600; color: var(--tinte); letter-spacing: -.01em; }
+  .eintrag .name span { color: var(--leise); font-weight: 400; }
+  .eintrag .art { grid-area: art; font-size: 12px; color: var(--leise); }
+  .eintrag .pfeil { grid-area: pf; color: var(--akzent); opacity: 0; translate: -6px 0; transition: opacity .15s, translate .15s; }
+  .eintrag:hover .pfeil, .eintrag[aria-current="true"] .pfeil { opacity: 1; translate: 0 0; }
+  .liste .summe { margin: 0; padding: 10px 22px 20px; font-family: var(--mono); font-size: 13px; color: var(--leise); border-top: 1px solid var(--linie); }
+  .vorschau { box-shadow: 0 40px 120px -50px rgba(126, 226, 184, .35), 0 30px 100px -50px rgba(167, 139, 250, .4); }
+  .js .vorschau { position: sticky; top: 24px; }
+  .steckbrief { scroll-margin-top: 24px; }
+  .steckbrief + .steckbrief { border-top: 1px solid var(--linie); }
+  .v-bild { height: 300px; background: #08080b; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--linie); }
+  .v-bild img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .v-bild img.hoch { width: auto; max-width: 100%; object-fit: contain; padding-top: 16px; }
+  .v-bild pre { margin: 0; padding: 0 28px; font-family: var(--mono); font-size: 15px; line-height: 1.8; color: var(--leise); white-space: pre-wrap; }
+  .v-bild pre b { color: var(--akzent); font-weight: 400; }
+  .v-text { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .v-text h3 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .v-text p { margin: 0; color: var(--lesbar); font-size: 16px; }
+  .v-marken { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v-marken span { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--linie); color: var(--lesbar); }
+  .v-marken span.live { border-color: rgba(126, 226, 184, .4); color: var(--akzent); }
+  .v-links { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+  .v-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-family: var(--mono); font-size: 14px; color: var(--akzent); }
+  .v-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .v-links .hinweis { font-family: var(--mono); font-size: 13px; color: var(--leise); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
   /* Einblenden beim Scrollen, nur mit JavaScript */
-  .js .einblenden { opacity: 0; filter: blur(8px); translate: 0 16px; }
+  .js .einblenden { opacity: 0; filter: blur(8px); translate: 0 16px; transition: opacity .7s, filter .7s, translate .7s; transition-delay: var(--verz, 0s); }
   .js .einblenden.da { opacity: 1; filter: none; translate: 0 0; }
 
   /* ---------- Comic-Film im Dialog ---------- */
@@ -366,8 +349,9 @@
   .dock .trenner { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--linie); }
 
   @media (max-width: 900px) {
-    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .k.gross { grid-row: span 1; min-height: 440px; }
+    .index { grid-template-columns: minmax(0, 1fr); }
+    .js .vorschau { position: static; margin: 4px 0 10px; box-shadow: none; }
+    .v-bild { height: 240px; }
   }
   @media (max-width: 820px) {
     .inhalt { grid-template-columns: minmax(0, 1fr); }
@@ -386,9 +370,10 @@
     .zahlen b { font-size: 30px; }
     .band { margin-top: 48px; }
     .lampe { height: 190px; }
-    .bento { grid-template-columns: minmax(0, 1fr); }
-    .k.gross, .k.breit { grid-column: auto; }
-    .k.gross { min-height: 400px; }
+    .eintrag { grid-template-columns: 5.6em minmax(0, 1fr); grid-template-areas: "st name" "st art"; }
+    .eintrag .pfeil { display: none; }
+    .v-text { padding: 16px 18px 20px; }
+    .v-text h3 { font-size: 26px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -400,6 +385,8 @@
     .js .einblenden, .tippen .zeile, .tippen h1 .wort { opacity: 1; filter: none; translate: none; transform: none; }
     .js .lampe * { animation: none; }
     .dock, .meteor, .strahlen { display: none; }
+    .steckbrief[hidden] { display: block; }
+    .js .vorschau { position: static; }
   }
 </style>
 <!-- Besucherzählung: Umami auf eigenem Server (statistik.bockelbrink.net), ohne Cookies -->
@@ -430,7 +417,7 @@
   <div class="blatt">
     <nav class="leiste" aria-label="Hauptmenü">
       <a class="marke" href="./">bockelbrink<span>.net</span></a>
-      <a class="neu" href="#mtb"><b>Neu</b> MTB-Bielefeld-App – jetzt in den Stores <span aria-hidden="true">→</span></a>
+      <a class="neu" href="#p-mtb"><b>Neu</b> MTB-Bielefeld-App – jetzt in den Stores <span aria-hidden="true">→</span></a>
       <span class="links">
         <a href="#projekte">Projekte</a>
         <a href="#ueber">Über mich</a>
@@ -463,9 +450,9 @@
     </header>
 
     <div class="zahlen">
-      <div><b data-zaehle="10">10</b><span>Projekte</span></div>
+      <div><b data-zaehle="11">11</b><span>Projekte</span></div>
       <div><b class="akzent" data-zaehle="3">3</b><span>live im Netz</span></div>
-      <div><b data-zaehle="4">4</b><span>Open Source</span></div>
+      <div><b data-zaehle="5">5</b><span>Open Source</span></div>
     </div>
   </div>
 </div>
@@ -482,116 +469,134 @@
   </div>
   <p class="unter">Von der Lichtschranke bis zum Familienkalender.</p>
 
-  <div class="bento">
-
-    <div class="k gross einblenden">
-      <img class="hg" src="bilder/einfachstoppen.png" width="422" height="620"
-           alt="Siegerehrung: die ersten drei auf dem Treppchen, dahinter die Rangliste">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b live"><i aria-hidden="true"></i>live</span><span class="b">Web-App</span><span class="b">Hardware · Beta</span><span class="b">Open Source</span></div>
-      <h3>einfachstoppen</h3>
-      <p>Rennen stoppen mit zwei Handys. Kein Konto, keine Installation. Dazu Lichtschranke und Kamera-App als genauere Zeitquellen – und ein Comic in 38 Sekunden.</p>
-      <div class="kartenlinks">
-        <a href="https://einfachstoppen.de">einfachstoppen.de <span aria-hidden="true">→</span></a>
-        <a href="bilder/einfachstoppen-comic.mp4" data-dialog="comic">Comic ansehen (38 s) <span aria-hidden="true">▶</span></a>
-        <a href="https://einfachstoppen.de/bauen">Zeittor bauen <span aria-hidden="true">→</span></a>
-        <a href="https://einfachstoppen.de/#/kamera">Kamera-App (Beta) <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/marcobockelbrink/einfachstoppen-tor">Quellcode (Tor) <span aria-hidden="true">→</span></a>
-      </div>
+  <div class="index">
+    <div class="liste einblenden">
+      <div class="titel" aria-hidden="true"><i></i><i></i><i></i><span>~/projekte — ls</span></div>
+      <p class="befehl" aria-hidden="true"><span class="p">marco@werkstatt</span> ~/projekte $ ls -l --nach-bereich</p>
+      <ul role="list">
+        <li class="kommentar" aria-hidden="true"># draußen</li>
+        <li><a class="eintrag" href="#p-einfachstoppen" aria-controls="p-einfachstoppen"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">einfachstoppen<span aria-hidden="true">/</span></span><span class="art">Web-App · Hardware · Beta · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-mtb" aria-controls="p-mtb"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">MTB Bielefeld<span aria-hidden="true">/</span></span><span class="art">Vereins-App · iOS · Android</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-bikepark" aria-controls="p-bikepark"><span class="status s-arbeit"><i aria-hidden="true"></i>in Arbeit</span><span class="name">My little Bikepark<span aria-hidden="true">/</span></span><span class="art">Spiel · Unity</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li class="kommentar" aria-hidden="true"># medien</li>
+        <li><a class="eintrag" href="#p-ki-espresso" aria-controls="p-ki-espresso"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">ki-espresso.de<span aria-hidden="true">/</span></span><span class="art">KI-Briefing</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-social" aria-controls="p-social"><span class="status s-privat"><i aria-hidden="true"></i>privat</span><span class="name">Social Media Manager<span aria-hidden="true">/</span></span><span class="art">Web-App · Instagram · LinkedIn · Claude</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li class="kommentar" aria-hidden="true"># zuhause</li>
+        <li><a class="eintrag" href="#p-family" aria-controls="p-family"><span class="status s-privat"><i aria-hidden="true"></i>privat</span><span class="name">Family App<span aria-hidden="true">/</span></span><span class="art">Familien-App · selbst gehostet</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-claude-matrix-bot" aria-controls="p-claude-matrix-bot"><span class="status s-offen"><i aria-hidden="true"></i>offen</span><span class="name">claude-matrix-bot<span aria-hidden="true">/</span></span><span class="art">Open Source · Python · Matrix</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li class="kommentar" aria-hidden="true"># rechenzentrum</li>
+        <li><a class="eintrag" href="#p-kube-puls" aria-controls="p-kube-puls"><span class="status s-beta"><i aria-hidden="true"></i>beta</span><span class="name">Kube Puls<span aria-hidden="true">/</span></span><span class="art">iOS · Android · Go · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-kapazitaet" aria-controls="p-kapazitaet"><span class="status s-demo"><i aria-hidden="true"></i>demo</span><span class="name">Kapazitätsplanung<span aria-hidden="true">/</span></span><span class="art">VMware · Kubernetes</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-db-wifi-check" aria-controls="p-db-wifi-check"><span class="status s-offen"><i aria-hidden="true"></i>offen</span><span class="name">db-wifi-check<span aria-hidden="true">/</span></span><span class="art">Fun-Tool · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-zitadel-netbird-sync" aria-controls="p-zitadel-netbird-sync"><span class="status s-offen"><i aria-hidden="true"></i>offen</span><span class="name">zitadel-netbird-sync<span aria-hidden="true">/</span></span><span class="art">Open Source · Go</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+      </ul>
+      <p class="summe" aria-hidden="true">11 Projekte · 3 live · 5 Open Source</p>
     </div>
-
-    <a class="k breit einblenden" href="https://ki-espresso.de">
-      <img class="hg" src="bilder/ki-espresso.jpg" width="1000" height="523" loading="lazy"
-           alt="Tagesausgabe mit Schlagzeile, Audio-Player und den wichtigsten Meldungen">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b live"><i aria-hidden="true"></i>live</span><span class="b">KI-Briefing</span></div>
-      <h3>ki-espresso.de</h3>
-      <p>Jeden Morgen die KI-Nachrichten auf Deutsch, zum Lesen und Hören – und als Beitrag auf Instagram und LinkedIn, sonntags als Wochenrückblick.</p>
-      <span class="adresse">ki-espresso.de <span aria-hidden="true">→</span></span>
-    </a>
-
-    <a class="k einblenden" href="https://family.bockelbrink.net">
-      <img class="hg" src="bilder/family.png" width="230" height="460" loading="lazy"
-           alt="Wochenansicht des Familienkalenders mit Filtern je Person und Leiste für Kalender, Aufgaben, Listen, Rezepte und Familie">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b">Familien-App</span><span class="b">selbst gehostet</span></div>
-      <h3>Family App</h3>
-      <p>Familienkalender fürs iPhone und iPad: Termine, Aufgaben, Listen, Rezepte und feste Orte, mit Abgleich zu Outlook. Dazu Punkte mit Sparziel für die Kinder.</p>
-      <span class="adresse">family.bockelbrink.net <span aria-hidden="true">→</span></span>
-    </a>
-
-    <a class="k einblenden" href="https://mylittlebikepark.de">
-      <img class="hg" src="bilder/bikepark.jpg" width="1200" height="554" loading="lazy"
-           alt="3D-Ansicht: Liftstation im Fichtenwald">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b">Spiel · in Arbeit</span><span class="b">Unity</span></div>
-      <h3>My little Bikepark</h3>
-      <p>Strecken in den Ettelsberg zeichnen und Besucher anlocken.</p>
-      <span class="adresse">mylittlebikepark.de <span aria-hidden="true">→</span></span>
-    </a>
-
-    <a class="k breit einblenden" href="vmware/">
-      <img class="hg" src="bilder/vmware.jpg" width="1000" height="523" loading="lazy"
-           alt="Kapazitätsübersicht je Cluster mit Auslastungsbalken">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b">Demo</span><span class="b">VMware · Kubernetes</span></div>
-      <h3>Kapazitätsplanung</h3>
-      <p>Wie viel Platz ist in VMware- und Kubernetes-Clustern frei, und wer hat schon reserviert? Liest Aria Operations und Prometheus.</p>
-    </a>
-
-    <div class="k einblenden" id="mtb">
-      <img class="hg" src="bilder/mtb.png" width="212" height="460" loading="lazy"
-           alt="Terminliste der Vereins-App mit Touren und Trainings">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b live"><i aria-hidden="true"></i>live</span><span class="b">Vereins-App</span><span class="b">iOS · Android</span></div>
-      <h3>MTB Bielefeld</h3>
-      <p>Termine, Anmeldungen und Fotoalben für den Verein.</p>
-      <div class="kartenlinks">
-        <a href="https://apps.apple.com/de/app/id6805995624" aria-label="MTB Bielefeld im App Store">App Store <span aria-hidden="true">→</span></a>
-        <a href="https://play.google.com/store/apps/details?id=de.mtbbielefeld.app" aria-label="MTB Bielefeld bei Google Play">Google Play <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <a class="k einblenden" href="https://github.com/marcobockelbrink/kubernetes-fun/tree/main/db-wifi-check">
-      <img class="hg" src="bilder/db-wifi-check.jpg" width="1000" height="766" loading="lazy"
-           alt="Übersichtsseite mit aktueller Latenz zu 8.8.8.8, Kennzahlen und Verlauf">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b">Fun-Tool</span><span class="b">Open Source</span></div>
-      <h3>db-wifi-check</h3>
-      <p>Misst im Cluster, wie schnell DNS-Server antworten.</p>
-    </a>
-
-    <div class="k breit einblenden">
-      <img class="hg" src="bilder/insta-manager.jpg" width="772" height="400" loading="lazy"
-           alt="Profi-Check eines Demo-Kontos: Verlauf von Followern, Reichweite und Profilaufrufen über 30 Tage">
-      <div class="schleier"></div>
-      <div class="badges"><span class="b">Web-App</span><span class="b">Instagram · LinkedIn</span><span class="b">Claude</span></div>
-      <h3>Social Media Manager</h3>
-      <p>Für Instagram und LinkedIn: Beiträge, Reels und Stories planen, von Claude prüfen lassen und erst nach Freigabe veröffentlichen – Kinderkonten nur mit OK der Eltern. Bringt auch den KI-Espresso täglich raus.</p>
-      <p class="hinweis">Kein Link: nicht öffentlich.</p>
-    </div>
-
-    <a class="k code einblenden" href="https://github.com/marcobockelbrink/zitadel-netbird-sync">
-      <pre aria-hidden="true"><b>$</b> zitadel-netbird-sync
+    <aside class="vorschau" id="vorschau" aria-label="Steckbriefe der Projekte">
+      <div class="titel" aria-hidden="true"><i></i><i></i><i></i><span id="v-pfad">cat */README</span></div>
+      <article class="steckbrief" id="p-einfachstoppen">
+        <div class="v-bild"><img class="hoch" src="bilder/einfachstoppen.png" width="422" height="620" alt="Siegerehrung: die ersten drei auf dem Treppchen, dahinter die Rangliste"></div>
+        <div class="v-text">
+          <div class="v-marken"><span class="live">live</span><span>Web-App</span><span>Hardware · Beta</span><span>Open Source</span></div>
+          <h3>einfachstoppen</h3>
+          <p>Rennen stoppen mit zwei Handys. Kein Konto, keine Installation. Dazu Lichtschranke und Kamera-App als genauere Zeitquellen – und ein Comic in 38 Sekunden.</p>
+          <div class="v-links"><a href="https://einfachstoppen.de">einfachstoppen.de <span aria-hidden="true">→</span></a><a href="bilder/einfachstoppen-comic.mp4" data-dialog="comic">Comic ansehen (38 s) <span aria-hidden="true">▶</span></a><a href="https://einfachstoppen.de/bauen">Zeittor bauen <span aria-hidden="true">→</span></a><a href="https://einfachstoppen.de/#/kamera">Kamera-App (Beta) <span aria-hidden="true">→</span></a><a href="https://github.com/marcobockelbrink/einfachstoppen-tor">Quellcode (Tor) <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-mtb">
+        <div class="v-bild"><img class="hoch" src="bilder/mtb.png" width="212" height="460" loading="lazy" alt="Terminliste der Vereins-App mit Touren und Trainings"></div>
+        <div class="v-text">
+          <div class="v-marken"><span class="live">live</span><span>Vereins-App</span><span>iOS · Android</span></div>
+          <h3>MTB Bielefeld</h3>
+          <p>Termine, Anmeldungen und Fotoalben für den Verein.</p>
+          <div class="v-links"><a href="https://apps.apple.com/de/app/id6805995624">App Store <span aria-hidden="true">→</span></a><a href="https://play.google.com/store/apps/details?id=de.mtbbielefeld.app">Google Play <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-bikepark">
+        <div class="v-bild"><img src="bilder/bikepark.jpg" width="1200" height="554" loading="lazy" alt="3D-Ansicht: Liftstation im Fichtenwald"></div>
+        <div class="v-text">
+          <div class="v-marken"><span>Spiel</span><span>Unity</span></div>
+          <h3>My little Bikepark</h3>
+          <p>Strecken in den Ettelsberg zeichnen und Besucher anlocken.</p>
+          <div class="v-links"><a href="https://mylittlebikepark.de">mylittlebikepark.de <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-ki-espresso">
+        <div class="v-bild"><img src="bilder/ki-espresso.jpg" width="1000" height="523" loading="lazy" alt="Tagesausgabe mit Schlagzeile, Audio-Player und den wichtigsten Meldungen"></div>
+        <div class="v-text">
+          <div class="v-marken"><span class="live">live</span><span>KI-Briefing</span></div>
+          <h3>ki-espresso.de</h3>
+          <p>Jeden Morgen die KI-Nachrichten auf Deutsch, zum Lesen und Hören – und als Beitrag auf Instagram und LinkedIn, sonntags als Wochenrückblick.</p>
+          <div class="v-links"><a href="https://ki-espresso.de">ki-espresso.de <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-social">
+        <div class="v-bild"><img src="bilder/insta-manager.jpg" width="772" height="400" loading="lazy" alt="Profi-Check eines Demo-Kontos: Verlauf von Followern, Reichweite und Profilaufrufen über 30 Tage"></div>
+        <div class="v-text">
+          <div class="v-marken"><span>Web-App</span><span>Instagram · LinkedIn</span><span>Claude</span></div>
+          <h3>Social Media Manager</h3>
+          <p>Für Instagram und LinkedIn: Beiträge, Reels und Stories planen, von Claude prüfen lassen und erst nach Freigabe veröffentlichen – Kinderkonten nur mit OK der Eltern. Bringt auch den KI-Espresso täglich raus.</p>
+          <div class="v-links"><span class="hinweis">Kein Link: nicht öffentlich.</span></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-family">
+        <div class="v-bild"><img class="hoch" src="bilder/family.png" width="230" height="460" loading="lazy" alt="Wochenansicht des Familienkalenders mit Filtern je Person und Leiste für Kalender, Aufgaben, Listen, Rezepte und Familie"></div>
+        <div class="v-text">
+          <div class="v-marken"><span>Familien-App</span><span>selbst gehostet</span></div>
+          <h3>Family App</h3>
+          <p>Familienkalender fürs iPhone und iPad: Termine, Aufgaben, Listen, Rezepte und feste Orte, mit Abgleich zu Outlook. Dazu Punkte mit Sparziel für die Kinder.</p>
+          <div class="v-links"><a href="https://family.bockelbrink.net">family.bockelbrink.net <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-claude-matrix-bot">
+        <div class="v-bild"><pre aria-hidden="true"><b>&gt;</b> Mach das Licht im Flur an
+<b>✓</b> Flur: an</pre></div>
+        <div class="v-text">
+          <div class="v-marken"><span>Open Source</span><span>Python · Matrix</span></div>
+          <h3>claude-matrix-bot</h3>
+          <p>Ein Chat-Bot, der mein Home Assistant vom Handy aus bedient.</p>
+          <div class="v-links"><a href="https://github.com/marcobockelbrink/claude-matrix-bot">Quellcode <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-kube-puls">
+        <div class="v-bild"><img class="hoch" src="bilder/kube-puls.png" width="300" height="520" loading="lazy" alt="App-Übersicht mit drei Clustern: einer rot, weil ein Node nicht bereit ist, einer orange, einer grün"></div>
+        <div class="v-text">
+          <div class="v-marken"><span>beta</span><span>iOS · Android</span><span>Go</span><span>Open Source</span></div>
+          <h3>Kube Puls</h3>
+          <p>Zeigt als Ampel je Cluster, ob meine Kubernetes-Cluster gesund sind – rein lesend. Ein kleiner Agent im Cluster sammelt den Puls, die App und die CLI zeigen ihn an.</p>
+          <div class="v-links"><a href="https://kube-puls.bockelbrink.net">kube-puls.bockelbrink.net <span aria-hidden="true">→</span></a><a href="https://github.com/marcobockelbrink/kube-pulse">Quellcode <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-kapazitaet">
+        <div class="v-bild"><img src="bilder/vmware.jpg" width="1000" height="523" loading="lazy" alt="Kapazitätsübersicht je Cluster mit Auslastungsbalken"></div>
+        <div class="v-text">
+          <div class="v-marken"><span>VMware · Kubernetes</span></div>
+          <h3>Kapazitätsplanung</h3>
+          <p>Wie viel Platz ist in VMware- und Kubernetes-Clustern frei, und wer hat schon reserviert? Liest Aria Operations und Prometheus.</p>
+          <div class="v-links"><a href="vmware/">Demo ansehen <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-db-wifi-check">
+        <div class="v-bild"><img src="bilder/db-wifi-check.jpg" width="1000" height="766" loading="lazy" alt="Übersichtsseite mit aktueller Latenz zu 8.8.8.8, Kennzahlen und Verlauf"></div>
+        <div class="v-text">
+          <div class="v-marken"><span>Fun-Tool</span><span>Open Source</span></div>
+          <h3>db-wifi-check</h3>
+          <p>Misst im Cluster, wie schnell DNS-Server antworten.</p>
+          <div class="v-links"><a href="https://github.com/marcobockelbrink/kubernetes-fun/tree/main/db-wifi-check">Quellcode <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="steckbrief" id="p-zitadel-netbird-sync">
+        <div class="v-bild"><pre aria-hidden="true"><b>$</b> zitadel-netbird-sync
 Zitadel-Projekte lesen …
-<b>✓</b> NetBird-Gruppen angelegt</pre>
-      <div>
-        <div class="badges"><span class="b">Open Source</span><span class="b">Go</span></div>
-        <h3>zitadel-netbird-sync</h3>
-        <p>Zitadel-Projekte als NetBird-Gruppen, auch mit NetBird Cloud.</p>
-      </div>
-    </a>
-
-    <a class="k code einblenden" href="https://github.com/marcobockelbrink/claude-matrix-bot">
-      <pre aria-hidden="true"><b>&gt;</b> Mach das Licht im Flur an
-<b>✓</b> Flur: an</pre>
-      <div>
-        <div class="badges"><span class="b">Open Source</span><span class="b">Python · Matrix</span></div>
-        <h3>claude-matrix-bot</h3>
-        <p>Ein Chat-Bot, der mein Home Assistant vom Handy aus bedient.</p>
-      </div>
-    </a>
-
+<b>✓</b> NetBird-Gruppen angelegt</pre></div>
+        <div class="v-text">
+          <div class="v-marken"><span>Open Source</span><span>Go</span></div>
+          <h3>zitadel-netbird-sync</h3>
+          <p>Zitadel-Projekte als NetBird-Gruppen, auch mit NetBird Cloud.</p>
+          <div class="v-links"><a href="https://github.com/marcobockelbrink/zitadel-netbird-sync">Quellcode <span aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+    </aside>
   </div>
 </section>
 
@@ -739,7 +744,7 @@ Zitadel-Projekte lesen …
   tippen();
 
   // Zähler, Lampe und Einblenden, sobald sichtbar. Die Klasse .js (die
-  // Kacheln erst ausblendet) wird nur gesetzt, wenn das Einblenden sicher klappt.
+  // Liste und Prüfzeilen erst ausblendet) wird nur gesetzt, wenn das Einblenden sicher klappt.
   if ("IntersectionObserver" in window) {
   const beobachter = new IntersectionObserver((eintraege) => eintraege.forEach((e) => {
     if (!e.isIntersecting) return;
@@ -765,24 +770,72 @@ Zitadel-Projekte lesen …
   const ruhe = new IntersectionObserver((eintraege) => eintraege.forEach((e) => {
     e.target.classList.toggle("ruhe", !e.isIntersecting);
   }));
-  document.querySelectorAll("#buehne, .band, .k.gross").forEach((el) => ruhe.observe(el));
+  document.querySelectorAll("#buehne, .band").forEach((el) => ruhe.observe(el));
   }
 
-  // Kacheln: Lichtkegel und leichte 3D-Neigung zur Maus.
-  if (!ruhig) document.querySelectorAll(".k").forEach((k) => {
-    k.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = k.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      k.style.setProperty("--x", `${x}px`);
-      k.style.setProperty("--y", `${y}px`);
-      k.style.setProperty("--ry", `${(x / r.width - 0.5) * 8}deg`);
-      k.style.setProperty("--rx", `${(y / r.height - 0.5) * -8}deg`);
+  // Projektindex: Zeile wählen → ihr Steckbrief steht im Vorschaufenster.
+  // Ohne JavaScript springen die Zeilen zu den untereinander stehenden Steckbriefen.
+  // Auf schmalen Schirmen wandert das Vorschaufenster unter die gewählte Zeile.
+  {
+    const zeilen = [...document.querySelectorAll(".eintrag")];
+    const briefe = zeilen.map((z) => document.getElementById(z.getAttribute("aria-controls")));
+    const vorschau = document.getElementById("vorschau"), heimat = vorschau.parentElement;
+    const pfad = document.getElementById("v-pfad");
+    const schmal = matchMedia("(max-width: 900px)");
+    let aktiv = -1;
+    const platzieren = () => {
+      if (schmal.matches && aktiv >= 0) zeilen[aktiv].parentElement.append(vorschau);
+      else if (vorschau.parentElement !== heimat) heimat.append(vorschau);
+    };
+    const waehle = (i, sanft) => {
+      if (i === aktiv) return;
+      // Auf schmalen Schirmen springt das Fenster unter die Zeile; die Zeile bleibt dabei stehen.
+      const vorher = zeilen[i].getBoundingClientRect().top;
+      const tun = () => {
+        aktiv = i;
+        zeilen.forEach((z, n) => z.setAttribute("aria-current", String(n === i)));
+        briefe.forEach((b, n) => { b.hidden = n !== i; });
+        pfad.textContent = `cat ${briefe[i].id.slice(2)}/README`;
+        platzieren();
+        if (schmal.matches && sanft) scrollBy(0, zeilen[i].getBoundingClientRect().top - vorher);
+      };
+      if (sanft && !ruhig && document.startViewTransition) document.startViewTransition(tun); else tun();
+    };
+    zeilen.forEach((z, i) => {
+      z.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.replaceState(null, "", z.hash);
+        waehle(i, true);
+      });
+      z.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && !schmal.matches) waehle(i, true); });
+      z.addEventListener("keydown", (e) => {
+        const n = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : -1;
+        if (n < 0 || n >= zeilen.length) return;
+        e.preventDefault();
+        zeilen[n].focus();
+        waehle(n, true);
+      });
     });
-    k.addEventListener("pointerleave", () => {
-      k.style.setProperty("--rx", "0deg");
-      k.style.setProperty("--ry", "0deg");
-    });
-  });
+    schmal.addEventListener("change", platzieren);
+    // Sprung von außen (z. B. #p-mtb aus der Leiste oben) wählt das Projekt und zeigt seine Zeile.
+    const ausAdresse = () => {
+      const ziel = location.hash === "#mtb" ? "#p-mtb" : location.hash; // alter Link aus der Leiste
+      const i = briefe.findIndex((b) => `#${b.id}` === ziel);
+      if (i < 0) return false;
+      waehle(i, false);
+      zeilen[i].scrollIntoView({ block: "start", behavior: ruhig ? "auto" : "smooth" });
+      return true;
+    };
+    addEventListener("hashchange", ausAdresse);
+    // Gleicher Link zweimal (z. B. „Neu“ oben): kein hashchange, also selbst wählen.
+    document.querySelectorAll('a[href^="#p-"]:not(.eintrag)').forEach((a) => a.addEventListener("click", (e) => {
+      if (location.hash !== a.hash) return;
+      e.preventDefault();
+      ausAdresse();
+    }));
+    if (!ausAdresse()) waehle(0, false);
+  }
 
   // Dock: Symbole wachsen, je näher die Maus kommt.
   const dock = document.querySelector(".dock"), symbole = [...dock.querySelectorAll("a")];
