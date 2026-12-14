@@ -15,6 +15,7 @@ for (const ziel of [
   "https://github.com/marcobockelbrink/kubernetes-fun/tree/main/db-wifi-check",
   "https://github.com/marcobockelbrink/zitadel-netbird-sync",
   "https://github.com/marcobockelbrink/claude-matrix-bot", "impressum/",
+  "https://kube-puls.bockelbrink.net", "https://github.com/marcobockelbrink/kube-pulse",
   "https://apps.apple.com/de/app/id6805995624",
   "https://play.google.com/store/apps/details?id=de.mtbbielefeld.app",
 ]) muss(`href="${ziel}"`, "Link");
@@ -29,14 +30,14 @@ for (const text of [
 for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
   if (!html.includes(`id="${id}"`)) fehler.push(`Sprungziel fehlt: #${id}`);
 
-const live = (html.match(/class="b live"/g) ?? []).length;
+const live = (html.match(/class="status s-live"/g) ?? []).length;
 if (!html.includes(`data-zaehle="${live}">${live}</b><span>live im Netz`))
-  fehler.push(`Zähler „live im Netz“ passt nicht zu ${live} live-Badges`);
+  fehler.push(`Zähler „live im Netz“ passt nicht zu ${live} live-Einträgen`);
 
 if (html.includes("steht in keinem App Store")) fehler.push("Veraltet: MTB-App steht inzwischen in den Stores");
 
 const titel = html.match(/<h3>[^<]+<\/h3>/g) ?? [];
-if (titel.length !== 10) fehler.push(`Erwartet 10 Projekttitel, gefunden ${titel.length}`);
+if (titel.length !== 11) fehler.push(`Erwartet 11 Projekttitel, gefunden ${titel.length}`);
 
 for (const img of html.match(/<img\b[^>]*>/g) ?? [])
   if (!/\salt="[^"]+"/.test(img)) fehler.push(`Bild ohne alt: ${img.slice(0, 80)}`);
@@ -54,8 +55,21 @@ for (const [tag] of html.matchAll(/<(?:script|link|img|video|source|audio|iframe
 for (const [, url] of html.matchAll(/(?:url\(\s*["']?|@import\s+["'])([^"')]+)/g))
   if (extern(url)) fehler.push(`Fremder Server im CSS: ${url}`);
 
-for (const teil of ['class="fenster"', 'class="bento"', "<dialog", 'class="dock"', 'id="lampe"', "data-zaehle=", "prefers-reduced-motion"])
+for (const teil of ['class="fenster"', 'class="index"', 'id="vorschau"', "<dialog", 'class="dock"', 'id="lampe"', "data-zaehle=", "prefers-reduced-motion"])
   muss(teil, "Bauteil");
+muss('data-zaehle="11">11</b><span>Projekte', "Zähler");
+muss('data-zaehle="5">5</b><span>Open Source', "Zähler");
+// Projektindex: je Projekt eine Zeile in der Liste und ein Steckbrief im
+// Vorschaufenster, beide im HTML (ohne JavaScript lesbar und auffindbar).
+const zeilen = [...html.matchAll(/<a class="eintrag" href="#p-([\w-]+)" aria-controls="p-\1"/g)].map((m) => m[1]);
+const steckbriefe = [...html.matchAll(/<article class="steckbrief" id="p-([\w-]+)"/g)].map((m) => m[1]);
+if (zeilen.length !== 11) fehler.push(`Erwartet 11 Zeilen im Projektindex, gefunden ${zeilen.length}`);
+if (zeilen.join() !== steckbriefe.join()) fehler.push(`Zeilen und Steckbriefe passen nicht zusammen: ${zeilen} / ${steckbriefe}`);
+if (!/@media print\s*\{[^@]*\.steckbrief\[hidden\]\s*\{\s*display:\s*block/.test(html)) fehler.push("Druck zeigt ausgeblendete Steckbriefe nicht");
+const offen = (html.match(/<div class="v-marken">[^\n]*<span>Open Source<\/span>/g) ?? []).length;
+if (!html.includes(`${zeilen.length} Projekte · ${live} live · ${offen} Open Source`)) fehler.push(`Summenzeile passt nicht zu ${zeilen.length} Zeilen, ${live} live, ${offen} Open Source`);
+// Frühere Idee: Daten als JSON im Skript. Bleibt im HTML, damit sie ohne JavaScript da sind.
+if (html.includes('id="projektdaten"')) fehler.push("Projektdaten gehören ins HTML, nicht in ein JSON-Skript");
 // Landmarken: Projekte gehören in <main>, die Fußzeile steht danach (contentinfo).
 const mainAuf = html.indexOf("<main"), mainZu = html.indexOf("</main>");
 const projekte = html.indexOf('id="projekte"'), fuss = html.indexOf("<footer");
