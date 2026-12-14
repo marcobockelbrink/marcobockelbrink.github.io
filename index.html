@@ -279,6 +279,10 @@
   .js .vorschau { position: sticky; top: 24px; }
   .steckbrief { scroll-margin-top: 24px; }
   .steckbrief + .steckbrief { border-top: 1px solid var(--linie); }
+  /* Mit JS steht nur ein Steckbrief im Fenster; die übrigen sind für die Browser-Suche nur eingeklappt. */
+  @media screen { .js .steckbrief { border-top: 0; } }
+  .steckbrief:focus { outline: none; }
+  .steckbrief:focus-visible { outline: 2px solid var(--akzent); outline-offset: -2px; }
   .v-bild { height: 300px; background: #08080b; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--linie); }
   .v-bild img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .v-bild img.hoch { width: auto; max-width: 100%; object-fit: contain; padding-top: 16px; }
@@ -385,7 +389,7 @@
     .js .einblenden, .tippen .zeile, .tippen h1 .wort { opacity: 1; filter: none; translate: none; transform: none; }
     .js .lampe * { animation: none; }
     .dock, .meteor, .strahlen { display: none; }
-    .steckbrief[hidden] { display: block; }
+    .steckbrief[hidden] { display: block; content-visibility: visible; }
     .js .vorschau { position: static; }
   }
 </style>
@@ -494,7 +498,7 @@
     </div>
     <aside class="vorschau" id="vorschau" aria-label="Steckbriefe der Projekte">
       <div class="titel" aria-hidden="true"><i></i><i></i><i></i><span id="v-pfad">cat */README</span></div>
-      <article class="steckbrief" id="p-einfachstoppen">
+      <article class="steckbrief" id="p-einfachstoppen" tabindex="-1">
         <div class="v-bild"><img class="hoch" src="bilder/einfachstoppen.png" width="422" height="620" alt="Siegerehrung: die ersten drei auf dem Treppchen, dahinter die Rangliste"></div>
         <div class="v-text">
           <div class="v-marken"><span class="live">live</span><span>Web-App</span><span>Hardware · Beta</span><span>Open Source</span></div>
@@ -503,7 +507,7 @@
           <div class="v-links"><a href="https://einfachstoppen.de">einfachstoppen.de <span aria-hidden="true">→</span></a><a href="bilder/einfachstoppen-comic.mp4" data-dialog="comic">Comic ansehen (38 s) <span aria-hidden="true">▶</span></a><a href="https://einfachstoppen.de/bauen">Zeittor bauen <span aria-hidden="true">→</span></a><a href="https://einfachstoppen.de/#/kamera">Kamera-App (Beta) <span aria-hidden="true">→</span></a><a href="https://github.com/marcobockelbrink/einfachstoppen-tor">Quellcode (Tor) <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-mtb">
+      <article class="steckbrief" id="p-mtb" tabindex="-1">
         <div class="v-bild"><img class="hoch" src="bilder/mtb.png" width="212" height="460" loading="lazy" alt="Terminliste der Vereins-App mit Touren und Trainings"></div>
         <div class="v-text">
           <div class="v-marken"><span class="live">live</span><span>Vereins-App</span><span>iOS · Android</span></div>
@@ -512,7 +516,7 @@
           <div class="v-links"><a href="https://apps.apple.com/de/app/id6805995624">App Store <span aria-hidden="true">→</span></a><a href="https://play.google.com/store/apps/details?id=de.mtbbielefeld.app">Google Play <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-bikepark">
+      <article class="steckbrief" id="p-bikepark" tabindex="-1">
         <div class="v-bild"><img src="bilder/bikepark.jpg" width="1200" height="554" loading="lazy" alt="3D-Ansicht: Liftstation im Fichtenwald"></div>
         <div class="v-text">
           <div class="v-marken"><span>Spiel</span><span>Unity</span></div>
@@ -521,7 +525,7 @@
           <div class="v-links"><a href="https://mylittlebikepark.de">mylittlebikepark.de <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-ki-espresso">
+      <article class="steckbrief" id="p-ki-espresso" tabindex="-1">
         <div class="v-bild"><img src="bilder/ki-espresso.jpg" width="1000" height="523" loading="lazy" alt="Tagesausgabe mit Schlagzeile, Audio-Player und den wichtigsten Meldungen"></div>
         <div class="v-text">
           <div class="v-marken"><span class="live">live</span><span>KI-Briefing</span></div>
@@ -530,7 +534,7 @@
           <div class="v-links"><a href="https://ki-espresso.de">ki-espresso.de <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-social">
+      <article class="steckbrief" id="p-social" tabindex="-1">
         <div class="v-bild"><img src="bilder/insta-manager.jpg" width="772" height="400" loading="lazy" alt="Profi-Check eines Demo-Kontos: Verlauf von Followern, Reichweite und Profilaufrufen über 30 Tage"></div>
         <div class="v-text">
           <div class="v-marken"><span>Web-App</span><span>Instagram · LinkedIn</span><span>Claude</span></div>
@@ -539,7 +543,7 @@
           <div class="v-links"><span class="hinweis">Kein Link: nicht öffentlich.</span></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-family">
+      <article class="steckbrief" id="p-family" tabindex="-1">
         <div class="v-bild"><img class="hoch" src="bilder/family.png" width="230" height="460" loading="lazy" alt="Wochenansicht des Familienkalenders mit Filtern je Person und Leiste für Kalender, Aufgaben, Listen, Rezepte und Familie"></div>
         <div class="v-text">
           <div class="v-marken"><span>Familien-App</span><span>selbst gehostet</span></div>
@@ -548,7 +552,7 @@
           <div class="v-links"><a href="https://family.bockelbrink.net">family.bockelbrink.net <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-claude-matrix-bot">
+      <article class="steckbrief" id="p-claude-matrix-bot" tabindex="-1">
         <div class="v-bild"><pre aria-hidden="true"><b>&gt;</b> Mach das Licht im Flur an
 <b>✓</b> Flur: an</pre></div>
         <div class="v-text">
@@ -558,7 +562,7 @@
           <div class="v-links"><a href="https://github.com/marcobockelbrink/claude-matrix-bot">Quellcode <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-kube-puls">
+      <article class="steckbrief" id="p-kube-puls" tabindex="-1">
         <div class="v-bild"><img class="hoch" src="bilder/kube-puls.png" width="300" height="520" loading="lazy" alt="App-Übersicht mit drei Clustern: einer rot, weil ein Node nicht bereit ist, einer orange, einer grün"></div>
         <div class="v-text">
           <div class="v-marken"><span>beta</span><span>iOS · Android</span><span>Go</span><span>Open Source</span></div>
@@ -567,7 +571,7 @@
           <div class="v-links"><a href="https://kube-puls.bockelbrink.net">kube-puls.bockelbrink.net <span aria-hidden="true">→</span></a><a href="https://github.com/marcobockelbrink/kube-pulse">Quellcode <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-kapazitaet">
+      <article class="steckbrief" id="p-kapazitaet" tabindex="-1">
         <div class="v-bild"><img src="bilder/vmware.jpg" width="1000" height="523" loading="lazy" alt="Kapazitätsübersicht je Cluster mit Auslastungsbalken"></div>
         <div class="v-text">
           <div class="v-marken"><span>VMware · Kubernetes</span></div>
@@ -576,7 +580,7 @@
           <div class="v-links"><a href="vmware/">Demo ansehen <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-db-wifi-check">
+      <article class="steckbrief" id="p-db-wifi-check" tabindex="-1">
         <div class="v-bild"><img src="bilder/db-wifi-check.jpg" width="1000" height="766" loading="lazy" alt="Übersichtsseite mit aktueller Latenz zu 8.8.8.8, Kennzahlen und Verlauf"></div>
         <div class="v-text">
           <div class="v-marken"><span>Fun-Tool</span><span>Open Source</span></div>
@@ -585,7 +589,7 @@
           <div class="v-links"><a href="https://github.com/marcobockelbrink/kubernetes-fun/tree/main/db-wifi-check">Quellcode <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-zitadel-netbird-sync">
+      <article class="steckbrief" id="p-zitadel-netbird-sync" tabindex="-1">
         <div class="v-bild"><pre aria-hidden="true"><b>$</b> zitadel-netbird-sync
 Zitadel-Projekte lesen …
 <b>✓</b> NetBird-Gruppen angelegt</pre></div>
@@ -787,17 +791,20 @@ Zitadel-Projekte lesen …
       if (schmal.matches && aktiv >= 0) zeilen[aktiv].parentElement.append(vorschau);
       else if (vorschau.parentElement !== heimat) heimat.append(vorschau);
     };
-    const waehle = (i, sanft) => {
-      if (i === aktiv) return;
+    // fokus: nur bei Wahl per Tastatur, damit der nächste Tab im Steckbrief landet.
+    const waehle = (i, sanft, fokus = false) => {
+      if (i === aktiv) { if (fokus) briefe[i].focus({ preventScroll: true }); return; }
       // Auf schmalen Schirmen springt das Fenster unter die Zeile; die Zeile bleibt dabei stehen.
       const vorher = zeilen[i].getBoundingClientRect().top;
       const tun = () => {
         aktiv = i;
         zeilen.forEach((z, n) => z.setAttribute("aria-current", String(n === i)));
-        briefe.forEach((b, n) => { b.hidden = n !== i; });
+        // until-found: Strg/Cmd+F findet auch ausgeblendete Steckbriefe (Chrome, Edge); sonst wie hidden.
+        briefe.forEach((b, n) => { if (n === i) b.removeAttribute("hidden"); else b.setAttribute("hidden", "until-found"); });
         pfad.textContent = `cat ${briefe[i].id.slice(2)}/README`;
         platzieren();
         if (schmal.matches && sanft) scrollBy(0, zeilen[i].getBoundingClientRect().top - vorher);
+        if (fokus) briefe[i].focus({ preventScroll: true });
       };
       if (sanft && !ruhig && document.startViewTransition) document.startViewTransition(tun); else tun();
     };
@@ -806,16 +813,27 @@ Zitadel-Projekte lesen …
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         history.replaceState(null, "", z.hash);
-        waehle(i, true);
+        waehle(i, true, e.detail === 0); // detail 0: per Enter ausgelöst, nicht per Maus
       });
       z.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && !schmal.matches) waehle(i, true); });
       z.addEventListener("keydown", (e) => {
+        if (e.key === " ") { e.preventDefault(); if (!e.repeat) z.click(); return; } // Leertaste wie Enter
         const n = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : -1;
         if (n < 0 || n >= zeilen.length) return;
         e.preventDefault();
         zeilen[n].focus();
         waehle(n, true);
       });
+    });
+    // Treffer der Browser-Suche in einem ausgeblendeten Steckbrief wählt dieses Projekt.
+    briefe.forEach((b, i) => b.addEventListener("beforematch", () => waehle(i, false)));
+    // Breit steht das Fenster hinter der ganzen Liste: Shift+Tab vom Anfang des Steckbriefs führt zurück zur gewählten Zeile.
+    vorschau.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !e.shiftKey || schmal.matches || aktiv < 0) return;
+      const erster = briefe[aktiv].querySelector("a[href], button");
+      if (document.activeElement !== briefe[aktiv] && document.activeElement !== erster) return;
+      e.preventDefault();
+      zeilen[aktiv].focus();
     });
     schmal.addEventListener("change", platzieren);
     // Sprung von außen (z. B. #p-mtb aus der Leiste oben) wählt das Projekt und zeigt seine Zeile.
