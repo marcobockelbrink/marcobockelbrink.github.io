@@ -296,6 +296,12 @@
   .v-bild img.hoch { width: auto; max-width: 100%; object-fit: contain; padding-top: 16px; }
   .v-bild pre { margin: 0; padding: 0 28px; font-family: var(--mono); font-size: 15px; line-height: 1.8; color: var(--leise); white-space: pre-wrap; }
   .v-bild pre b { color: var(--akzent); font-weight: 400; }
+  .v-einzel a { display: block; min-width: 0; max-width: 100%; cursor: zoom-in; transition: opacity .2s; }
+  .v-einzel.quer a { place-self: stretch; }
+  .v-einzel img { display: block; }
+  .v-einzel a:hover { opacity: .85; }
+  .v-einzel a:focus-visible { outline: none; }
+  .v-einzel:has(a:focus-visible) { outline: 2px solid var(--akzent); outline-offset: -2px; }
   /* Mehrere Bilder: Handybilder nebeneinander, Querformat als eins groß, zwei klein */
   .v-galerie { gap: 4px; place-items: stretch; }
   .v-galerie a { display: block; min-width: 0; min-height: 0; overflow: hidden; cursor: zoom-in; transition: opacity .2s; }
@@ -342,7 +348,9 @@
   #galerie { width: fit-content; min-width: min(94vw, 460px); max-width: min(94vw, 1100px); }
   #galerie img { display: block; max-width: 100%; width: auto; height: auto; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); margin: 0 auto; }
   #galerie .dialogfuss { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  #galerie [hidden] { display: none; }
   #galerie button { padding: 0 10px; }
+  #galerie button:last-child { margin-left: auto; }
   #galerie .dialogfuss span { flex: 1 1 100%; text-align: center; }
 
   footer {
@@ -381,6 +389,8 @@
     .index { grid-template-columns: minmax(0, 1fr); }
     .js .vorschau { position: static; margin: 4px 0 10px; box-shadow: none; }
     .v-bild { height: 240px; }
+    /* Einzelne Querformate ganz zeigen statt seitlich abschneiden */
+    .v-einzel.quer, .v-einzel.quer img { height: auto; }
   }
   @media (max-width: 820px) {
     .inhalt { grid-template-columns: minmax(0, 1fr); }
@@ -524,7 +534,7 @@
     <aside class="vorschau" id="vorschau" aria-label="Steckbriefe der Projekte">
       <div class="titel" aria-hidden="true"><i></i><i></i><i></i><span id="v-pfad">cat */README</span></div>
       <article class="steckbrief" id="p-einfachstoppen" tabindex="-1">
-        <div class="v-bild"><img class="hoch" src="bilder/einfachstoppen.png" width="422" height="620" alt="Siegerehrung: die ersten drei auf dem Treppchen, dahinter die Rangliste"></div>
+        <div class="v-bild v-einzel"><a href="bilder/einfachstoppen.png" data-titel="Siegerehrung"><img class="hoch" src="bilder/einfachstoppen.png" width="422" height="620" alt="Siegerehrung: die ersten drei auf dem Treppchen, dahinter die Rangliste"></a></div>
         <div class="v-text">
           <div class="v-marken"><span class="live">live</span><span>Web-App</span><span>Hardware · Beta</span><span>Open Source</span></div>
           <h3>einfachstoppen</h3>
@@ -558,7 +568,7 @@
         </div>
       </article>
       <article class="steckbrief" id="p-ki-espresso" tabindex="-1">
-        <div class="v-bild"><img src="bilder/ki-espresso.jpg" width="1000" height="523" loading="lazy" alt="Tagesausgabe mit Schlagzeile, Audio-Player und den wichtigsten Meldungen"></div>
+        <div class="v-bild v-einzel quer"><a href="bilder/ki-espresso.jpg" data-titel="Tagesausgabe"><img src="bilder/ki-espresso.jpg" width="1000" height="523" loading="lazy" alt="Tagesausgabe mit Schlagzeile, Audio-Player und den wichtigsten Meldungen"></a></div>
         <div class="v-text">
           <div class="v-marken"><span class="live">live</span><span>KI-Briefing</span></div>
           <h3>ki-espresso.de</h3>
@@ -567,7 +577,7 @@
         </div>
       </article>
       <article class="steckbrief" id="p-social" tabindex="-1">
-        <div class="v-bild"><img src="bilder/insta-manager.jpg" width="772" height="400" loading="lazy" alt="Profi-Check eines Demo-Kontos: Verlauf von Followern, Reichweite und Profilaufrufen über 30 Tage"></div>
+        <div class="v-bild v-einzel quer"><a href="bilder/insta-manager.jpg" data-titel="Profi-Check"><img src="bilder/insta-manager.jpg" width="772" height="400" loading="lazy" alt="Profi-Check eines Demo-Kontos: Verlauf von Followern, Reichweite und Profilaufrufen über 30 Tage"></a></div>
         <div class="v-text">
           <div class="v-marken"><span>Web-App</span><span>Instagram · LinkedIn</span><span>Claude</span></div>
           <h3>Social Media Manager</h3>
@@ -612,7 +622,7 @@
         </div>
       </article>
       <article class="steckbrief" id="p-kapazitaet" tabindex="-1">
-        <div class="v-bild"><img src="bilder/vmware.jpg" width="1000" height="523" loading="lazy" alt="Kapazitätsübersicht je Cluster mit Auslastungsbalken"></div>
+        <div class="v-bild v-einzel quer"><a href="bilder/vmware.jpg" data-titel="Kapazitätsübersicht"><img src="bilder/vmware.jpg" width="1000" height="523" loading="lazy" alt="Kapazitätsübersicht je Cluster mit Auslastungsbalken"></a></div>
         <div class="v-text">
           <div class="v-marken"><span>VMware · Kubernetes</span></div>
           <h3>Kapazitätsplanung</h3>
@@ -621,7 +631,7 @@
         </div>
       </article>
       <article class="steckbrief" id="p-db-wifi-check" tabindex="-1">
-        <div class="v-bild"><img src="bilder/db-wifi-check.jpg" width="1000" height="766" loading="lazy" alt="Übersichtsseite mit aktueller Latenz zu 8.8.8.8, Kennzahlen und Verlauf"></div>
+        <div class="v-bild v-einzel quer"><a href="bilder/db-wifi-check.jpg" data-titel="Übersicht"><img src="bilder/db-wifi-check.jpg" width="1000" height="766" loading="lazy" alt="Übersichtsseite mit aktueller Latenz zu 8.8.8.8, Kennzahlen und Verlauf"></a></div>
         <div class="v-text">
           <div class="v-marken"><span>Fun-Tool</span><span>Open Source</span></div>
           <h3>db-wifi-check</h3>
@@ -728,6 +738,7 @@ Zitadel-Projekte lesen …
     const gross = document.createElement("img");
     document.getElementById("g-bild").append(gross);
     const text = document.getElementById("g-text");
+    const zurueck = document.getElementById("g-zurueck"), weiter = document.getElementById("g-weiter");
     let reihe = [], nr = 0;
     const zeige = (n) => {
       nr = (n + reihe.length) % reihe.length;
@@ -736,21 +747,22 @@ Zitadel-Projekte lesen …
       gross.height = klein.getAttribute("height");
       gross.alt = klein.alt;
       gross.src = a.href;
-      text.textContent = `${a.dataset.titel} · ${nr + 1} von ${reihe.length}`;
+      text.textContent = reihe.length > 1 ? `${a.dataset.titel} · ${nr + 1} von ${reihe.length}` : a.dataset.titel;
     };
-    document.querySelectorAll(".v-galerie").forEach((g) => {
+    document.querySelectorAll(".v-galerie, .v-einzel").forEach((g) => {
       const links = [...g.querySelectorAll("a")];
       links.forEach((a, i) => a.addEventListener("click", (e) => {
         if (typeof galerie.showModal !== "function" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         reihe = links;
         galerie.setAttribute("aria-label", `Bilder: ${g.closest(".steckbrief").querySelector("h3").textContent}`);
+        zurueck.hidden = weiter.hidden = links.length < 2; // ein einzelnes Bild hat nichts zu blättern
         zeige(i);
         galerie.showModal();
       }));
     });
-    document.getElementById("g-zurueck").addEventListener("click", () => zeige(nr - 1));
-    document.getElementById("g-weiter").addEventListener("click", () => zeige(nr + 1));
+    zurueck.addEventListener("click", () => zeige(nr - 1));
+    weiter.addEventListener("click", () => zeige(nr + 1));
     galerie.addEventListener("keydown", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // z. B. Alt+Links: im Browser zurück
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
