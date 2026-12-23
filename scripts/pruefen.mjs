@@ -46,7 +46,23 @@ for (const [id, anzahl] of [["p-kube-pulse", 3], ["p-bikepark", 3], ["p-mtb", 2]
   if (bilder.length !== anzahl) fehler.push(`Galerie ${id}: erwartet ${anzahl} Bilder, gefunden ${bilder.length}`);
   if (!brief.includes('class="v-bild v-galerie ')) fehler.push(`Galerie ${id}: Klasse v-galerie fehlt`);
 }
-for (const teil of ['<dialog id="galerie"', 'id="g-zurueck"', 'id="g-weiter"', 'querySelectorAll(".v-galerie")', "galerie.showModal()"])
+// Jedes Bild eines Steckbriefs lässt sich antippen und groß ansehen, auch einzelne.
+for (const [brief, id] of html.matchAll(/<article class="steckbrief" id="([^"]+)"[\s\S]*?<\/article>/g)) {
+  const bilder = brief.match(/<img\b/g) ?? [];
+  const verlinkt = brief.match(/<a href="(bilder\/[^"]+)" data-titel="[^"]+"><img[^>]* src="\1"/g) ?? [];
+  if (bilder.length !== verlinkt.length) fehler.push(`${id}: ${bilder.length - verlinkt.length} Bild(er) ohne Großansicht`);
+  if (bilder.length && !/class="v-bild v-(?:einzel|galerie)[ "]/.test(brief)) fehler.push(`${id}: Klasse v-einzel oder v-galerie fehlt`);
+  if (bilder.length === 1) {
+    const [, b, h] = brief.match(/<img[^>]* width="(\d+)" height="(\d+)"/) ?? [];
+    if (+b > +h && !brief.includes('class="v-bild v-einzel quer"')) fehler.push(`${id}: Querformat ohne Klasse quer`);
+  }
+}
+// Schmale Schirme: Höhe folgt dem Bild, sonst schneidet object-fit Querformate seitlich ab.
+if (!/@media \(max-width: 900px\) \{[^@]*\.v-einzel\.quer, \.v-einzel\.quer img \{ height: auto; \}/.test(html))
+  fehler.push("Regel für Querformate fehlt in @media (max-width: 900px)");
+muss("zurueck.hidden = weiter.hidden = links.length < 2", "Einzelbild ohne Blättern");
+muss("#galerie [hidden] { display: none; }", "Einzelbild ohne Blättern");
+for (const teil of ['<dialog id="galerie"', 'id="g-zurueck"', 'id="g-weiter"', 'querySelectorAll(".v-galerie, .v-einzel")', "galerie.showModal()"])
   muss(teil, "Großansicht");
 // Frühere Adresse: Sprungmarke ohne JavaScript, Zuordnung mit JavaScript.
 muss('<span id="p-kube-puls"></span>', "Alte Sprungmarke");
