@@ -40,7 +40,7 @@ if (/Kube Puls(?!e)|kube-puls\./.test(html)) fehler.push("Veraltet: Kube Puls he
 
 // Bildergalerien: je Bild ein Link auf die Datei (ohne JavaScript öffnet er sie),
 // mit Bildtitel für die Großansicht.
-for (const [id, anzahl] of [["p-kube-pulse", 3], ["p-bikepark", 3], ["p-mtb", 2]]) {
+for (const [id, anzahl] of [["p-kube-pulse", 3], ["p-bikepark", 3], ["p-mtb", 2], ["p-family", 3]]) {
   const brief = html.match(new RegExp(`<article[^>]*id="${id}"[\\s\\S]*?</article>`))?.[0] ?? "";
   const bilder = brief.match(/<a href="(bilder\/[^"]+)" data-titel="[^"]+"><img src="\1"/g) ?? [];
   if (bilder.length !== anzahl) fehler.push(`Galerie ${id}: erwartet ${anzahl} Bilder, gefunden ${bilder.length}`);
