@@ -6,6 +6,7 @@
 <title>Impressum &amp; Datenschutz — Marco Bockelbrink</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060608'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='bold' fill='%237ee2b8' text-anchor='middle'%3Eb.%3C/text%3E%3C/svg%3E">
 <style>
   /* Diese Seite lädt keine Schrift und kein Framework nach. Das ist nicht
      Sparsamkeit, sondern das Thema: sie hält sich an das, was sie über die
@@ -57,6 +58,14 @@
   a:hover { color: var(--akzent-hell); text-decoration: underline; }
   a:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-radius: 3px; }
   p a, li a { text-decoration: underline; text-underline-offset: 3px; }
+  /* Knöpfe (Zählung ab-/anschalten) im gleichen Mono-Stil wie die Links */
+  button {
+    font-family: var(--mono); font-size: .82rem; padding: 7px 14px;
+    border-radius: 8px; border: 1px solid var(--kante); background: transparent;
+    color: var(--akzent); cursor: pointer;
+  }
+  button:hover { border-color: var(--akzent); color: var(--akzent-hell); }
+  button:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
 
   h1 {
     font-family: var(--mono); font-weight: 600; margin: 0;
