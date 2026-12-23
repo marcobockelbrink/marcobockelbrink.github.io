@@ -275,7 +275,7 @@
   .status.s-live { color: var(--akzent); }
   .status.s-live i { background: var(--akzent); animation: puls 2s infinite; }
   @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(126, 226, 184, .7); } 100% { box-shadow: 0 0 0 7px rgba(126, 226, 184, 0); } }
-  .status.s-beta, .status.s-arbeit, .status.s-demo { color: var(--violett); }
+  .status.s-beta, .status.s-demo { color: var(--violett); }
   .status.s-offen { color: var(--rosa); }
   .eintrag .name { grid-area: name; font-family: var(--sans); font-size: 19px; font-weight: 600; color: var(--tinte); letter-spacing: -.01em; }
   .eintrag .name span { color: var(--leise); font-weight: 400; }
@@ -296,6 +296,16 @@
   .v-bild img.hoch { width: auto; max-width: 100%; object-fit: contain; padding-top: 16px; }
   .v-bild pre { margin: 0; padding: 0 28px; font-family: var(--mono); font-size: 15px; line-height: 1.8; color: var(--leise); white-space: pre-wrap; }
   .v-bild pre b { color: var(--akzent); font-weight: 400; }
+  /* Mehrere Bilder: Handybilder nebeneinander, Querformat als eins groß, zwei klein */
+  .v-galerie { gap: 4px; place-items: stretch; }
+  .v-galerie a { display: block; min-width: 0; min-height: 0; overflow: hidden; cursor: zoom-in; transition: opacity .2s; }
+  .v-galerie a:hover { opacity: .85; }
+  .v-galerie a:focus-visible { outline: 2px solid var(--akzent); outline-offset: -2px; }
+  .v-galerie.hoch { grid-auto-flow: column; grid-auto-columns: minmax(0, 150px); justify-content: center; gap: 12px; padding: 16px 16px 0; }
+  .v-galerie.hoch a { border-radius: 12px 12px 0 0; }
+  .v-galerie.quer { grid-template: 1fr 1fr / 2fr 1fr; }
+  .v-galerie.quer a:first-child { grid-row: 1 / 3; }
+  .v-galerie.quer img { object-position: center; }
   .v-text { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
   .v-text h3 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
   .v-text p { margin: 0; color: var(--lesbar); font-size: 16px; }
@@ -327,6 +337,13 @@
     background: transparent; color: var(--tinte); font: inherit; cursor: pointer;
   }
   dialog button:hover { border-color: var(--akzent); }
+
+  /* ---------- Bilder groß, zum Blättern ---------- */
+  #galerie { width: fit-content; min-width: min(94vw, 460px); max-width: min(94vw, 1100px); }
+  #galerie img { display: block; max-width: 100%; width: auto; height: auto; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); margin: 0 auto; }
+  #galerie .dialogfuss { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  #galerie button { padding: 0 10px; }
+  #galerie .dialogfuss span { flex: 1 1 100%; text-align: center; }
 
   footer {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
@@ -463,7 +480,7 @@
 
     <div class="zahlen">
       <div><b data-zaehle="11">11</b><span>Projekte</span></div>
-      <div><b class="akzent" data-zaehle="3">3</b><span>live im Netz</span></div>
+      <div><b class="akzent" data-zaehle="4">4</b><span>live im Netz</span></div>
       <div><b data-zaehle="5">5</b><span>Open Source</span></div>
     </div>
   </div>
@@ -489,20 +506,20 @@
         <li class="kommentar" aria-hidden="true"># draußen</li>
         <li><a class="eintrag" href="#p-einfachstoppen" aria-controls="p-einfachstoppen"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">einfachstoppen<span aria-hidden="true">/</span></span><span class="art">Web-App · Hardware · Beta · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li><a class="eintrag" href="#p-mtb" aria-controls="p-mtb"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">MTB Bielefeld<span aria-hidden="true">/</span></span><span class="art">Vereins-App · iOS · Android</span><span class="pfeil" aria-hidden="true">→</span></a></li>
-        <li><a class="eintrag" href="#p-bikepark" aria-controls="p-bikepark"><span class="status s-arbeit"><i aria-hidden="true"></i>in Arbeit</span><span class="name">My little Bikepark<span aria-hidden="true">/</span></span><span class="art">Spiel · Unity</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-bikepark" aria-controls="p-bikepark"><span class="status s-beta"><i aria-hidden="true"></i>beta</span><span class="name">My little Bikepark<span aria-hidden="true">/</span></span><span class="art">Spiel · Unity · iPhone · iPad</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li class="kommentar" aria-hidden="true"># medien</li>
         <li><a class="eintrag" href="#p-ki-espresso" aria-controls="p-ki-espresso"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">ki-espresso.de<span aria-hidden="true">/</span></span><span class="art">KI-Briefing</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li><a class="eintrag" href="#p-social" aria-controls="p-social"><span class="status s-privat"><i aria-hidden="true"></i>privat</span><span class="name">Social Media Manager<span aria-hidden="true">/</span></span><span class="art">Web-App · Instagram · LinkedIn · Claude</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li class="kommentar" aria-hidden="true"># zuhause</li>
-        <li><a class="eintrag" href="#p-family" aria-controls="p-family"><span class="status s-privat"><i aria-hidden="true"></i>privat</span><span class="name">Family App<span aria-hidden="true">/</span></span><span class="art">Familien-App · selbst gehostet</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-family" aria-controls="p-family"><span class="status s-beta"><i aria-hidden="true"></i>beta</span><span class="name">Family App<span aria-hidden="true">/</span></span><span class="art">iPhone · iPad · Apple Watch · selbst gehostet</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li><a class="eintrag" href="#p-claude-matrix-bot" aria-controls="p-claude-matrix-bot"><span class="status s-offen"><i aria-hidden="true"></i>offen</span><span class="name">claude-matrix-bot<span aria-hidden="true">/</span></span><span class="art">Open Source · Python · Matrix</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li class="kommentar" aria-hidden="true"># rechenzentrum</li>
-        <li><a class="eintrag" href="#p-kube-puls" aria-controls="p-kube-puls"><span class="status s-beta"><i aria-hidden="true"></i>beta</span><span class="name">Kube Puls<span aria-hidden="true">/</span></span><span class="art">iOS · Android · Go · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
+        <li><a class="eintrag" href="#p-kube-pulse" aria-controls="p-kube-pulse"><span class="status s-live"><i aria-hidden="true"></i>live</span><span class="name">Kube Pulse<span aria-hidden="true">/</span></span><span class="art">iOS · Android-Beta · Go · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li><a class="eintrag" href="#p-kapazitaet" aria-controls="p-kapazitaet"><span class="status s-demo"><i aria-hidden="true"></i>demo</span><span class="name">Kapazitätsplanung<span aria-hidden="true">/</span></span><span class="art">VMware · Kubernetes</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li><a class="eintrag" href="#p-db-wifi-check" aria-controls="p-db-wifi-check"><span class="status s-offen"><i aria-hidden="true"></i>offen</span><span class="name">db-wifi-check<span aria-hidden="true">/</span></span><span class="art">Fun-Tool · Open Source</span><span class="pfeil" aria-hidden="true">→</span></a></li>
         <li><a class="eintrag" href="#p-zitadel-netbird-sync" aria-controls="p-zitadel-netbird-sync"><span class="status s-offen"><i aria-hidden="true"></i>offen</span><span class="name">zitadel-netbird-sync<span aria-hidden="true">/</span></span><span class="art">Open Source · Go</span><span class="pfeil" aria-hidden="true">→</span></a></li>
       </ul>
-      <p class="summe" aria-hidden="true">11 Projekte · 3 live · 5 Open Source</p>
+      <p class="summe" aria-hidden="true">11 Projekte · 4 live · 5 Open Source</p>
     </div>
     <aside class="vorschau" id="vorschau" aria-label="Steckbriefe der Projekte">
       <div class="titel" aria-hidden="true"><i></i><i></i><i></i><span id="v-pfad">cat */README</span></div>
@@ -516,7 +533,10 @@
         </div>
       </article>
       <article class="steckbrief" id="p-mtb" tabindex="-1">
-        <div class="v-bild"><img class="hoch" src="bilder/mtb.png" width="212" height="460" loading="lazy" alt="Terminliste der Vereins-App mit Touren und Trainings"></div>
+        <div class="v-bild v-galerie hoch">
+          <a href="bilder/mtb-termine.jpg" data-titel="Termine"><img src="bilder/mtb-termine.jpg" width="600" height="1300" loading="lazy" alt="Terminliste der Vereins-App mit Touren und Trainings"></a>
+          <a href="bilder/mtb-verein.jpg" data-titel="Verein"><img src="bilder/mtb-verein.jpg" width="600" height="1300" loading="lazy" alt="Vereinsseite der App mit Vorstellung und Fotoalben"></a>
+        </div>
         <div class="v-text">
           <div class="v-marken"><span class="live">live</span><span>Vereins-App</span><span>iOS · Android</span></div>
           <h3>MTB Bielefeld</h3>
@@ -525,11 +545,15 @@
         </div>
       </article>
       <article class="steckbrief" id="p-bikepark" tabindex="-1">
-        <div class="v-bild"><img src="bilder/bikepark.jpg" width="1200" height="554" loading="lazy" alt="3D-Ansicht: Liftstation im Fichtenwald"></div>
+        <div class="v-bild v-galerie quer">
+          <a href="bilder/bikepark-strecken.jpg" data-titel="Strecken am Berg"><img src="bilder/bikepark-strecken.jpg" width="1400" height="644" loading="lazy" alt="Rote und grüne Strecken ziehen sich über den Berg, daneben Lift und Wald"></a>
+          <a href="bilder/bikepark-winter.jpg" data-titel="Winter"><img src="bilder/bikepark-winter.jpg" width="1400" height="644" loading="lazy" alt="Der verschneite Berg mit Bauleiste und Anzeige für Kasse, Besucher und Sterne"></a>
+          <a href="bilder/bikepark-mitfahren.jpg" data-titel="Mitfahren"><img src="bilder/bikepark-mitfahren.jpg" width="1400" height="644" loading="lazy" alt="Blick hinter einem Fahrer, der auf einen Sprung zufährt"></a>
+        </div>
         <div class="v-text">
-          <div class="v-marken"><span>Spiel</span><span>Unity</span></div>
+          <div class="v-marken"><span>beta</span><span>Spiel</span><span>Unity</span></div>
           <h3>My little Bikepark</h3>
-          <p>Strecken in den Ettelsberg zeichnen und Besucher anlocken.</p>
+          <p>Strecken in den Ettelsberg bauen, Lifte aufstellen und Besucher anlocken – bei jedem Wetter. Testversion für iPhone und iPad über TestFlight.</p>
           <div class="v-links"><a href="https://mylittlebikepark.de">mylittlebikepark.de <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
@@ -554,9 +578,9 @@
       <article class="steckbrief" id="p-family" tabindex="-1">
         <div class="v-bild"><img class="hoch" src="bilder/family.png" width="230" height="460" loading="lazy" alt="Wochenansicht des Familienkalenders mit Filtern je Person und Leiste für Kalender, Aufgaben, Listen, Rezepte und Familie"></div>
         <div class="v-text">
-          <div class="v-marken"><span>Familien-App</span><span>selbst gehostet</span></div>
+          <div class="v-marken"><span>beta</span><span>iPhone · iPad · Apple Watch</span><span>selbst gehostet</span></div>
           <h3>Family App</h3>
-          <p>Familienkalender fürs iPhone und iPad: Termine, Aufgaben, Listen, Rezepte und feste Orte, mit Abgleich zu Outlook. Dazu Punkte mit Sparziel für die Kinder.</p>
+          <p>Der Familienalltag an einem Ort: Termine, Fahrdienste, Aufgaben, Einkaufslisten und Essensplan. Aus einem fotografierten Elternbrief werden Termine, und Kinder sammeln Punkte für ein Sparziel.</p>
           <div class="v-links"><a href="https://family.bockelbrink.net">family.bockelbrink.net <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
@@ -570,13 +594,17 @@
           <div class="v-links"><a href="https://github.com/marcobockelbrink/claude-matrix-bot">Quellcode <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
-      <article class="steckbrief" id="p-kube-puls" tabindex="-1">
-        <div class="v-bild"><img class="hoch" src="bilder/kube-puls.png" width="300" height="520" loading="lazy" alt="App-Übersicht mit drei Clustern: einer rot, weil ein Node nicht bereit ist, einer orange, einer grün"></div>
+      <article class="steckbrief" id="p-kube-pulse" tabindex="-1"><span id="p-kube-puls"></span>
+        <div class="v-bild v-galerie hoch">
+          <a href="bilder/kube-pulse-uebersicht.png" data-titel="Übersicht"><img src="bilder/kube-pulse-uebersicht.png" width="600" height="1304" loading="lazy" alt="App-Übersicht mit drei Clustern: einer rot, weil ein Node nicht bereit ist, einer orange, einer grün"></a>
+          <a href="bilder/kube-pulse-detail.png" data-titel="Cluster-Detail"><img src="bilder/kube-pulse-detail.png" width="600" height="1304" loading="lazy" alt="Cluster-Detail mit Tachos für CPU, RAM und Pods und den Problemen im Cluster"></a>
+          <a href="bilder/kube-pulse-verlauf.png" data-titel="Verlauf"><img src="bilder/kube-pulse-verlauf.png" width="600" height="1304" loading="lazy" alt="Verlauf der Farbwechsel mit Uhrzeit und Grund"></a>
+        </div>
         <div class="v-text">
-          <div class="v-marken"><span>beta</span><span>iOS · Android</span><span>Go</span><span>Open Source</span></div>
-          <h3>Kube Puls</h3>
-          <p>Zeigt als Ampel je Cluster, ob meine Kubernetes-Cluster gesund sind – rein lesend. Ein kleiner Agent im Cluster sammelt den Puls, die App und die CLI zeigen ihn an.</p>
-          <div class="v-links"><a href="https://kube-puls.bockelbrink.net">kube-puls.bockelbrink.net <span aria-hidden="true">→</span></a><a href="https://github.com/marcobockelbrink/kube-pulse">Quellcode <span aria-hidden="true">→</span></a></div>
+          <div class="v-marken"><span class="live">live</span><span>iOS</span><span>Android-Beta</span><span>Go</span><span>Open Source</span></div>
+          <h3>Kube Pulse</h3>
+          <p>Zeigt als Ampel je Cluster, ob meine Kubernetes-Cluster gesund sind – rein lesend. Fürs iPhone im App Store, für Android im geschlossenen Test. Ein kleiner Agent im Cluster sammelt den Puls.</p>
+          <div class="v-links"><a href="https://kube-pulse.app">kube-pulse.app <span aria-hidden="true">→</span></a><a href="https://apps.apple.com/de/app/id6844105474">App Store <span aria-hidden="true">→</span></a><a href="https://github.com/marcobockelbrink/kube-pulse">Quellcode <span aria-hidden="true">→</span></a></div>
         </div>
       </article>
       <article class="steckbrief" id="p-kapazitaet" tabindex="-1">
@@ -663,6 +691,16 @@ Zitadel-Projekte lesen …
   </form>
 </dialog>
 
+<dialog id="galerie" aria-label="Bild groß">
+  <div id="g-bild"></div>
+  <form method="dialog" class="dialogfuss">
+    <span id="g-text" aria-live="polite"></span>
+    <button type="button" id="g-zurueck">Zurück</button>
+    <button type="button" id="g-weiter" autofocus>Weiter</button>
+    <button>Schließen</button>
+  </form>
+</dialog>
+
 <script>
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -679,6 +717,44 @@ Zitadel-Projekte lesen …
   });
   comic.addEventListener("close", () => film.pause());
   comic.addEventListener("click", (e) => { if (e.target === comic) comic.close(); });
+
+  // Bilder der Steckbriefe groß zeigen und blättern; ohne JavaScript öffnet der Link das Bild.
+  {
+    const galerie = document.getElementById("galerie");
+    const gross = document.createElement("img");
+    document.getElementById("g-bild").append(gross);
+    const text = document.getElementById("g-text");
+    let reihe = [], nr = 0;
+    const zeige = (n) => {
+      nr = (n + reihe.length) % reihe.length;
+      const a = reihe[nr], klein = a.querySelector("img");
+      gross.width = klein.getAttribute("width");
+      gross.height = klein.getAttribute("height");
+      gross.alt = klein.alt;
+      gross.src = a.href;
+      text.textContent = `${a.dataset.titel} · ${nr + 1} von ${reihe.length}`;
+    };
+    document.querySelectorAll(".v-galerie").forEach((g) => {
+      const links = [...g.querySelectorAll("a")];
+      links.forEach((a, i) => a.addEventListener("click", (e) => {
+        if (typeof galerie.showModal !== "function" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        reihe = links;
+        galerie.setAttribute("aria-label", `Bilder: ${g.closest(".steckbrief").querySelector("h3").textContent}`);
+        zeige(i);
+        galerie.showModal();
+      }));
+    });
+    document.getElementById("g-zurueck").addEventListener("click", () => zeige(nr - 1));
+    document.getElementById("g-weiter").addEventListener("click", () => zeige(nr + 1));
+    galerie.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // z. B. Alt+Links: im Browser zurück
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      zeige(nr + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    galerie.addEventListener("click", (e) => { if (e.target === galerie) galerie.close(); });
+  }
 
   // Meteore über der Bühne.
   if (!ruhig) {
@@ -846,7 +922,8 @@ Zitadel-Projekte lesen …
     schmal.addEventListener("change", platzieren);
     // Sprung von außen (z. B. #p-mtb aus der Leiste oben) wählt das Projekt und zeigt seine Zeile.
     const ausAdresse = () => {
-      const ziel = location.hash === "#mtb" ? "#p-mtb" : location.hash; // alter Link aus der Leiste
+      const alt = { "#mtb": "#p-mtb", "#p-kube-puls": "#p-kube-pulse" }; // frühere Adressen
+      const ziel = alt[location.hash] ?? location.hash;
       const i = briefe.findIndex((b) => `#${b.id}` === ziel);
       if (i < 0) return false;
       waehle(i, false);
