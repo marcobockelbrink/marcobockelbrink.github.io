@@ -15,14 +15,14 @@ for (const ziel of [
   "https://github.com/marcobockelbrink/kubernetes-fun/tree/main/db-wifi-check",
   "https://github.com/marcobockelbrink/zitadel-netbird-sync",
   "https://github.com/marcobockelbrink/claude-matrix-bot", "impressum/",
-  "https://kube-puls.bockelbrink.net", "https://github.com/marcobockelbrink/kube-pulse",
+  "https://kube-pulse.app", "https://apps.apple.com/de/app/id6844105474", "https://github.com/marcobockelbrink/kube-pulse",
   "https://apps.apple.com/de/app/id6805995624",
   "https://play.google.com/store/apps/details?id=de.mtbbielefeld.app",
 ]) muss(`href="${ziel}"`, "Link");
 
 for (const text of [
   "Kein Link: nicht öffentlich.", "<h3>Social Media Manager</h3>",
-  "Termine, Aufgaben, Listen, Rezepte und feste Orte, mit Abgleich zu Outlook.",
+  "<h3>Kube Pulse</h3>", "Termine, Fahrdienste, Aufgaben, Einkaufslisten und Essensplan",
   "Für Instagram und LinkedIn", "auf Instagram und LinkedIn",
   "Film herunterladen (MP4, 1,9 MB)", 'aria-label="Comic-Film zu einfachstoppen, ohne Ton"',
 ]) muss(text, "Text");
@@ -35,6 +35,26 @@ if (!html.includes(`data-zaehle="${live}">${live}</b><span>live im Netz`))
   fehler.push(`Zähler „live im Netz“ passt nicht zu ${live} live-Einträgen`);
 
 if (html.includes("steht in keinem App Store")) fehler.push("Veraltet: MTB-App steht inzwischen in den Stores");
+
+if (/Kube Puls(?!e)|kube-puls\./.test(html)) fehler.push("Veraltet: Kube Puls heißt inzwischen Kube Pulse");
+
+// Bildergalerien: je Bild ein Link auf die Datei (ohne JavaScript öffnet er sie),
+// mit Bildtitel für die Großansicht.
+for (const [id, anzahl] of [["p-kube-pulse", 3], ["p-bikepark", 3], ["p-mtb", 2]]) {
+  const brief = html.match(new RegExp(`<article[^>]*id="${id}"[\\s\\S]*?</article>`))?.[0] ?? "";
+  const bilder = brief.match(/<a href="(bilder\/[^"]+)" data-titel="[^"]+"><img src="\1"/g) ?? [];
+  if (bilder.length !== anzahl) fehler.push(`Galerie ${id}: erwartet ${anzahl} Bilder, gefunden ${bilder.length}`);
+  if (!brief.includes('class="v-bild v-galerie ')) fehler.push(`Galerie ${id}: Klasse v-galerie fehlt`);
+}
+for (const teil of ['<dialog id="galerie"', 'id="g-zurueck"', 'id="g-weiter"', 'querySelectorAll(".v-galerie")', "galerie.showModal()"])
+  muss(teil, "Großansicht");
+// Frühere Adresse: Sprungmarke ohne JavaScript, Zuordnung mit JavaScript.
+muss('<span id="p-kube-puls"></span>', "Alte Sprungmarke");
+muss('"#p-kube-puls": "#p-kube-pulse"', "Alte Adresse");
+// Namen aus dem Verzeichnis vergleichen: GitHub Pages unterscheidet Groß und Klein, der Mac nicht.
+const vorhanden = new Set(readdirSync(new URL("../bilder", import.meta.url)).map((d) => `bilder/${d}`));
+for (const [, datei] of html.matchAll(/(?:src|href|poster)="(bilder\/[^"]+)"/g))
+  if (!vorhanden.has(datei)) fehler.push(`Datei fehlt: ${datei}`);
 
 const titel = html.match(/<h3>[^<]+<\/h3>/g) ?? [];
 if (titel.length !== 11) fehler.push(`Erwartet 11 Projekttitel, gefunden ${titel.length}`);
