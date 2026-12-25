@@ -30,7 +30,7 @@ for (const text of [
 for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
   if (!html.includes(`id="${id}"`)) fehler.push(`Sprungziel fehlt: #${id}`);
 
-const live = (html.match(/class="status s-live"/g) ?? []).length;
+const live = (html.match(/<span class="live">live<\/span>/g) ?? []).length;
 if (!html.includes(`data-zaehle="${live}">${live}</b><span>live im Netz`))
   fehler.push(`Zähler „live im Netz“ passt nicht zu ${live} live-Einträgen`);
 
@@ -47,7 +47,7 @@ for (const [id, anzahl] of [["p-kube-pulse", 3], ["p-bikepark", 3], ["p-mtb", 2]
   if (!brief.includes('class="v-bild v-galerie ')) fehler.push(`Galerie ${id}: Klasse v-galerie fehlt`);
 }
 // Jedes Bild eines Steckbriefs lässt sich antippen und groß ansehen, auch einzelne.
-for (const [brief, id] of html.matchAll(/<article class="steckbrief" id="([^"]+)"[\s\S]*?<\/article>/g)) {
+for (const [brief, id] of html.matchAll(/<article class="steckbrief[^"]*" id="([^"]+)"[\s\S]*?<\/article>/g)) {
   const bilder = brief.match(/<img\b/g) ?? [];
   const verlinkt = brief.match(/<a href="(bilder\/[^"]+)" data-titel="[^"]+"><img[^>]* src="\1"/g) ?? [];
   if (bilder.length !== verlinkt.length) fehler.push(`${id}: ${bilder.length - verlinkt.length} Bild(er) ohne Großansicht`);
@@ -64,9 +64,9 @@ muss("zurueck.hidden = weiter.hidden = links.length < 2", "Einzelbild ohne Blät
 muss("#galerie [hidden] { display: none; }", "Einzelbild ohne Blättern");
 for (const teil of ['<dialog id="galerie"', 'id="g-zurueck"', 'id="g-weiter"', 'querySelectorAll(".v-galerie, .v-einzel")', "galerie.showModal()"])
   muss(teil, "Großansicht");
-// Frühere Adresse: Sprungmarke ohne JavaScript, Zuordnung mit JavaScript.
-muss('<span id="p-kube-puls"></span>', "Alte Sprungmarke");
-muss('"#p-kube-puls": "#p-kube-pulse"', "Alte Adresse");
+// Frühere Adressen bleiben als Sprungmarken in der passenden Karte, ohne JavaScript.
+for (const [alt, karte] of [["p-kube-puls", "p-kube-pulse"], ["mtb", "p-mtb"]])
+  if (!new RegExp(`<article[^>]*id="${karte}"[^>]*><span id="${alt}"></span>`).test(html)) fehler.push(`Alte Sprungmarke fehlt: #${alt}`);
 // Namen aus dem Verzeichnis vergleichen: GitHub Pages unterscheidet Groß und Klein, der Mac nicht.
 const vorhanden = new Set(readdirSync(new URL("../bilder", import.meta.url)).map((d) => `bilder/${d}`));
 for (const [, datei] of html.matchAll(/(?:src|href|poster)="(bilder\/[^"]+)"/g))
@@ -91,24 +91,20 @@ for (const [tag] of html.matchAll(/<(?:script|link|img|video|source|audio|iframe
 for (const [, url] of html.matchAll(/(?:url\(\s*["']?|@import\s+["'])([^"')]+)/g))
   if (extern(url)) fehler.push(`Fremder Server im CSS: ${url}`);
 
-for (const teil of ['class="fenster"', 'class="index"', 'id="vorschau"', "<dialog", 'class="dock"', 'id="lampe"', "data-zaehle=", "prefers-reduced-motion"])
+for (const teil of ['class="fenster"', 'class="schau"', "<dialog", 'class="dock"', 'id="lampe"', "data-zaehle=", "prefers-reduced-motion"])
   muss(teil, "Bauteil");
 muss('data-zaehle="11">11</b><span>Projekte', "Zähler");
 muss('data-zaehle="5">5</b><span>Open Source', "Zähler");
-// Projektindex: je Projekt eine Zeile in der Liste und ein Steckbrief im
-// Vorschaufenster, beide im HTML (ohne JavaScript lesbar und auffindbar).
-const zeilen = [...html.matchAll(/<a class="eintrag" href="#p-([\w-]+)" aria-controls="p-\1"/g)].map((m) => m[1]);
-const steckbriefe = [...html.matchAll(/<article class="steckbrief" id="p-([\w-]+)"/g)].map((m) => m[1]);
-if (zeilen.length !== 11) fehler.push(`Erwartet 11 Zeilen im Projektindex, gefunden ${zeilen.length}`);
-if (zeilen.join() !== steckbriefe.join()) fehler.push(`Zeilen und Steckbriefe passen nicht zusammen: ${zeilen} / ${steckbriefe}`);
-if (!/@media print\s*\{[^@]*\.steckbrief\[hidden\]\s*\{\s*display:\s*block;\s*content-visibility:\s*visible/.test(html)) fehler.push("Druck zeigt ausgeblendete Steckbriefe nicht");
+// Schaufenster: alle Projekte stehen als Karte da, keins ist versteckt oder erst wählbar.
+const karten = [...html.matchAll(/<article class="steckbrief[^"]*" id="p-([\w-]+)"([^>]*)>/g)];
+if (karten.length !== 11) fehler.push(`Erwartet 11 Projektkarten, gefunden ${karten.length}`);
+for (const [, id, rest] of karten) if (/\bhidden\b/.test(rest)) fehler.push(`Karte ${id} ist versteckt`);
+if (/until-found|class="eintrag"/.test(html)) fehler.push("Rest der alten Projektliste gefunden");
+// Leuchtende Karten sind sparsam: genau zwei, sonst sticht nichts mehr heraus.
+const leuchtend = (html.match(/<article class="steckbrief [^"]*\bleuchtet\b/g) ?? []).length;
+if (leuchtend !== 2) fehler.push(`Erwartet 2 leuchtende Karten, gefunden ${leuchtend}`);
 const offen = (html.match(/<div class="v-marken">[^\n]*<span>Open Source<\/span>/g) ?? []).length;
-if (!html.includes(`${zeilen.length} Projekte · ${live} live · ${offen} Open Source`)) fehler.push(`Summenzeile passt nicht zu ${zeilen.length} Zeilen, ${live} live, ${offen} Open Source`);
-// Tastatur: Fokus springt nach der Wahl in den Steckbrief, dafür braucht er tabindex="-1".
-const fokusbar = [...html.matchAll(/<article class="steckbrief" id="p-[\w-]+" tabindex="-1"/g)].length;
-if (fokusbar !== steckbriefe.length) fehler.push(`Steckbriefe ohne tabindex="-1": ${steckbriefe.length - fokusbar}`);
-// Suche im Browser (Strg/Cmd+F) findet auch ausgeblendete Steckbriefe und wählt den Treffer.
-if (!html.includes('"until-found"') || !html.includes('"beforematch"')) fehler.push('Ausgeblendete Steckbriefe nicht durchsuchbar (hidden="until-found" + beforematch)');
+if (!html.includes(`data-zaehle="${offen}">${offen}</b><span>Open Source`)) fehler.push(`Zähler „Open Source“ passt nicht zu ${offen} Karten`);
 // Frühere Idee: Daten als JSON im Skript. Bleibt im HTML, damit sie ohne JavaScript da sind.
 if (html.includes('id="projektdaten"')) fehler.push("Projektdaten gehören ins HTML, nicht in ein JSON-Skript");
 // Landmarken: Projekte gehören in <main>, die Fußzeile steht danach (contentinfo).
@@ -118,7 +114,7 @@ if (!(mainAuf < projekte && projekte < mainZu)) fehler.push("Projekte stehen nic
 if (!(fuss > mainZu)) fehler.push("<footer> steht nicht nach </main>");
 if (/<section[^>]*>(?:(?!<\/section>)[\s\S])*<footer/.test(html)) fehler.push("<footer> steckt in einer <section>");
 // Was nur mit JavaScript eingeblendet wird, muss im Druck sichtbar sein.
-if (html.includes(".js .einblenden") && !/@media print/.test(html)) fehler.push("@media print fehlt für eingeblendete Kacheln");
+if (html.includes(".js .einblenden") && !/@media print \{[^@]*\.js \.einblenden[^{}]*\{ opacity: 1;/.test(html)) fehler.push("@media print fehlt für eingeblendete Kacheln");
 if (/innerHTML|eval\(|document\.write/.test(html)) fehler.push("Unsicheres DOM-Schreiben (innerHTML/eval/document.write)");
 
 // Abschnitt „So wird geprüft“: grob, ohne Interna – die Seite ist öffentlich.
